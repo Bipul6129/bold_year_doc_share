@@ -49,7 +49,6 @@ App startup and composition:
   - else: `MainShellScreen` with 4 tabs (`Home`, `Tracks`, `Tools`, `Profile`)
 
 Navigation style:
-- No router package (`GoRouter` etc.) detected
 - Imperative `Navigator` + `MaterialPageRoute` navigation
 
 # 4) Data Model & Persistence
@@ -143,8 +142,7 @@ Completion:
 - Profile settings has “Refresh subscription status”, which calls `syncPurchases()` + `getCustomerInfo()` and updates premium state.
 
 ## Restore purchases
-- `RevenueCatService.restorePurchases()` exists, but a user-facing restore action was **not found** in current UI.
-- Recommendation: add a “Restore Purchases” button on `PremiumPaywallScreen` and/or Profile settings.
+- `RevenueCatService.restorePurchases()` restores the purchase of the customer.
 
 ## UI gating
 Premium gating is conditionally rendered using `profile.hasPremium`:
@@ -160,28 +158,16 @@ Confirmed Android build config:
 - Release signing enforced via `android/key.properties`
 - Release build type present in `android/app/build.gradle.kts`
 
-Google Play internal testing pipeline documentation was **not found** in repo docs/README (no explicit internal testing runbook, track names, or upload steps found).
-
-Recommended place to add:
-- `docs/RELEASE_PROCESS.md` with:
-  - `flutter build appbundle --release`
-  - Play Console upload steps
-  - Internal testing track + tester group process
-  - rollout/rollback checklist
 
 # 8) Known Limitations (MVP)
-- Restore purchases UI is missing (service method exists, but no exposed screen action found).
 - Test coverage is minimal; only the default sample widget test exists and does not reflect current app behavior.
 - RevenueCat API keys are currently hardcoded in app bootstrap.
 - Data is local-device only (no backend sync/account portability in current implementation).
-- Distribution/internal testing operational documentation is not present in repository docs.
 
 # 9) Next Steps
-1. Add a visible “Restore Purchases” action on paywall + profile settings.
-2. Replace hardcoded subscription keys with environment/config injection.
-3. Add focused tests for:
+1. Add focused tests for:
    - `ToggleChallenge` streak/points behavior
    - `ResolveTodayChallenge` status transitions
    - subscription premium sync and UI gating
-4. Create `docs/RELEASE_PROCESS.md` for Google Play internal testing and release SOP.
-5. Expand analytics/error logging around purchase and entitlement-refresh failure states.
+2. Create `docs/RELEASE_PROCESS.md` for Google Play internal testing and release SOP.
+3. Expand analytics/error logging around purchase and entitlement-refresh failure states.
